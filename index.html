@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Xtreme Unban · WhatsApp Appeal System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        /* main card – white with rainbow accents */
+        .xtreme-card {
+            max-width: 620px;
+            width: 100%;
+            background: white;
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* rainbow animated header */
+        .rainbow-header {
+            background: linear-gradient(135deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            background-size: 300% 300%;
+            animation: rainbowWave 4s ease infinite;
+            padding: 1.6rem 1.8rem;
+            text-align: center;
+            color: white;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        @keyframes rainbowWave {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .xtreme-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .xtreme-title .xtreme {
+            background: rgba(0,0,0,0.25);
+            backdrop-filter: blur(4px);
+            padding: 0 12px;
+            border-radius: 60px;
+            font-size: 2rem;
+        }
+
+        .xtreme-title .unban {
+            color: #00e676;
+            text-shadow: 0 0 5px #1b5e20;
+            background: rgba(0,0,0,0.2);
+            padding: 0 12px;
+            border-radius: 60px;
+        }
+
+        .sub {
+            font-size: 0.85rem;
+            opacity: 0.95;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* content white area */
+        .form-container {
+            padding: 2rem 1.8rem;
+        }
+
+        /* victim details form */
+        .input-group {
+            margin-bottom: 1.3rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            background: linear-gradient(90deg, #ff4d4d, #ffb86b, #f9f871, #a2ff7a, #7ad0ff, #c07eff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .input-group input {
+            padding: 14px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 28px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            background: #fefefe;
+            outline: none;
+            color: #1e293b;
+        }
+
+        .input-group input:focus {
+            border-color: #00e676;
+            box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.2);
+        }
+
+        .row-2col {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .row-2col .input-group {
+            flex: 1;
+        }
+
+        /* rainbow text hints */
+        .rainbow-text {
+            background: linear-gradient(120deg, #ff416c, #ff9a3c, #ffd966, #4cd964, #5ac8fa, #af52de);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 600;
+        }
+
+        /* primary unban button */
+        .unban-process-btn {
+            width: 100%;
+            background: linear-gradient(95deg, #00c853, #00b248);
+            border: none;
+            padding: 16px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 16px 0 10px;
+            box-shadow: 0 5px 12px rgba(0, 200, 83, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .unban-process-btn:hover:not(:disabled) {
+            transform: scale(0.98);
+            background: linear-gradient(95deg, #00b248, #009a3e);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .unban-process-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* simulator loading box */
+        .simulator-area {
+            margin-top: 28px;
+            background: #f8fafc;
+            border-radius: 2rem;
+            padding: 1.2rem 1.2rem;
+            border: 1px solid #eef2ff;
+            transition: all 0.3s;
+        }
+
+        .loading-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar-bg {
+            background: #e2e8f0;
+            border-radius: 60px;
+            height: 14px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff4d4d, #ffb347, #4cd964, #00c6fb, #b13eff);
+            background-size: 200% 100%;
+            border-radius: 60px;
+            transition: width 0.15s linear;
+            animation: shimmer 1.2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        .simulator-message {
+            font-family: monospace;
+            font-size: 0.85rem;
+            background: white;
+            padding: 12px;
+            border-radius: 20px;
+            color: #0f172a;
+            margin-top: 12px;
+            border-left: 5px solid #00e676;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .final-success {
+            background: #e6f9ed;
+            border-left-color: #00e676;
+            font-weight: 600;
+            color: #116b3c;
+        }
+
+        .rainbow-status {
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff416c, #ff9a3c, #ffd966);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        hr {
+            margin: 12px 0;
+            border-color: #edf2f7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.7rem;
+            color: #8ba0bc;
+            border-top: 1px solid #edf2f7;
+            background: white;
+        }
+
+        button {
+            background: none;
+            border: none;
+        }
+        .reset-icon {
+            text-align: right;
+            margin-bottom: 6px;
+        }
+        .reset-small {
+            background: #f1f5f9;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            color: #475569;
+            transition: 0.2s;
+        }
+        .reset-small:hover {
+            background: #e2e8f0;
+        }
+        .error-border {
+            border-color: #ff4d4d !important;
+            background-color: #fff5f5 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="xtreme-card">
+    <div class="rainbow-header">
+        <div class="xtreme-title">
+            <span class="xtreme">🔥 XTREME</span>
+            <span class="unban">⚡ UNBAN</span>
+        </div>
+        <div class="sub">WhatsApp Ban Appeal System · Advanced Simulator</div>
+    </div>
+
+    <div class="form-container">
+        <!-- victim details form -->
+        <div style="margin-bottom: 8px;">
+            <span class="rainbow-text">✧ victim information center ✧</span>
+        </div>
+        
+        <div class="input-group">
+            <label>📱 WhatsApp Number (with country code)</label>
+            <input type="tel" id="whatsappNumber" placeholder="+52 123 456 7890" value="+34612345678">
+        </div>
+
+        <div class="input-group">
+            <label>📧 Email Address (linked to WhatsApp)</label>
+            <input type="email" id="emailAddress" placeholder="victim@example.com" value="user@appeal.com">
+        </div>
+
+        <div class="row-2col">
+            <div class="input-group">
+                <label>👤 Full Name</label>
+                <input type="text" id="fullName" placeholder="Maria Gonzalez" value="Alex Rivera">
+            </div>
+            <div class="input-group">
+                <label>📅 Date Account Got Banned</label>
+                <input type="date" id="banDate" value="2025-04-15">
+            </div>
+        </div>
+
+        <div class="reset-icon">
+            <button class="reset-small" id="resetFormBtn">⟳ Reset all fields</button>
+        </div>
+
+        <!-- main action button: START UNBAN PROCESS -->
+        <button class="unban-process-btn" id="startUnbanBtn">
+            🚀 START UNBAN PROCESS
+        </button>
+
+        <!-- SIMULATOR LOADING AREA (hidden initially until start) -->
+        <div class="simulator-area" id="simulatorArea" style="display: none;">
+            <div class="loading-header">
+                <span>⚡ Xtreme Unban Engine · Simulator</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div id="simulatorStatusMsg" class="simulator-message">
+                💠 Initializing unban protocol...
+            </div>
+        </div>
+
+        <!-- final appeal message container (dynamic) -->
+        <div id="finalAppealMessage" style="margin-top: 18px;"></div>
+    </div>
+    <footer>
+        ⚡ Xtreme Unban Simulator · Rainbow Edition · Demonstrates appeal workflow | Data is not stored
+    </footer>
+</div>
+
+<script>
+    // DOM elements
+    const whatsappInput = document.getElementById('whatsappNumber');
+    const emailInput = document.getElementById('emailAddress');
+    const nameInput = document.getElementById('fullName');
+    const banDateInput = document.getElementById('banDate');
+    const startBtn = document.getElementById('startUnbanBtn');
+    const simulatorArea = document.getElementById('simulatorArea');
+    const progressFillDiv = document.getElementById('progressFill');
+    const progressPercentSpan = document.getElementById('progressPercent');
+    const simulatorStatusMsg = document.getElementById('simulatorStatusMsg');
+    const finalAppealDiv = document.getElementById('finalAppealMessage');
+    const resetFormBtn = document.getElementById('resetFormBtn');
+
+    // state for active simulation
+    let simulationInterval = null;
+    let isSimulating = false;
+
+    // Helper: reset any ongoing simulation & cleanup
+    function abortSimulation() {
+        if (simulationInterval) {
+            clearInterval(simulationInterval);
+            simulationInterval = null;
+        }
+        isSimulating = false;
+        startBtn.disabled = false;
+    }
+
+    // validate form fields: all must be filled + valid whatsapp/email
+    function validateVictimDetails() {
+        const whatsapp = whatsappInput.value.trim();
+        const email = emailInput.value.trim();
+        const fullName = nameInput.value.trim();
+        const banDate = banDateInput.value;
+
+        if (!whatsapp) return false;
+        if (!email) return false;
+        if (!fullName) return false;
+        if (!banDate) return false;
+
+        // basic whatsapp validation: at least digits and plus maybe
+        const digitsOnly = whatsapp.replace(/\D/g, '');
+        if (digitsOnly.length < 8) return false;
+        
+        // simple email regex
+        const emailPattern = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+        if (!emailPattern.test(email)) return false;
+        
+        // name should be at least 2 chars
+        if (fullName.length < 2) return false;
+        
+        return true;
+    }
+
+    // highlight missing fields with red border temporarily
+    function showValidationErrors() {
+        const fields = [whatsappInput, emailInput, nameInput, banDateInput];
+        fields.forEach(field => {
+            if (!field.value.trim()) {
+                field.classList.add('error-border');
+                setTimeout(() => field.classList.remove('error-border'), 1500);
+            } else if (field.id === 'whatsappNumber') {
+                const digits = field.value.replace(/\D/g, '');
+                if (digits.length < 8) field.classList.add('error-border');
+                setTimeout(() => field.classList.remove('error-border'), 1500);
+            } else if (field.id === 'emailAddress') {
+                const emailPattern = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+                if (!emailPattern.test(field.value.trim())) field.classList.add('error-border');
+                setTimeout(() => field.classList.remove('error-border'), 1500);
+            }
+        });
+        // extra feedback
+        const msg = document.createElement('div');
+        msg.className = 'simulator-message';
+        msg.style.background = '#ffe6e5';
+        msg.style.color = '#b91c1c';
+        msg.style.marginTop = '12px';
+        msg.innerText = '❌ Please fill all victim details correctly (valid WhatsApp, email, name & ban date)';
+        finalAppealDiv.appendChild(msg);
+        setTimeout(() => msg.remove(), 2300);
+    }
+
+    // main unban simulation with loading 1-100%
+    function startUnbanSimulation(victimData) {
+        // clear any previous final message and simulator area show
+        finalAppealDiv.innerHTML = '';
+        simulatorArea.style.display = 'block';
+        // reset progress
+        progressFillDiv.style.width = '0%';
+        progressPercentSpan.innerText = '0%';
+        let progress = 0;
+        
+        // Initial status message
+        simulatorStatusMsg.innerHTML = `🌀 Xtreme unban engine: Collecting appeal data for ${victimData.name}...`;
+        simulatorStatusMsg.classList.remove('final-success');
+        
+        // clear previous interval if any
+        if (simulationInterval) clearInterval(simulationInterval);
+        
+        // randomize step messages (colorful, appealing)
+        const stepMessages = [
+            `🔍 Verifying WhatsApp ID ${victimData.whatsapp} with global registry...`,
+            `📧 Cross-checking email ${victimData.email} linked to ban record...`,
+            `⚖️ Analyzing ban date ${victimData.banDate} & violation context...`,
+            `🛡️ Sending appeal to WhatsApp Trust & Safety (Xtreme secure tunnel)...`,
+            `✨ Generating rainbow appeal token #XT2026...`,
+            `🤖 AI review: automated ban pattern analysis completed.`,
+            `📡 Contacting WhatsApp resolution server...`,
+            `🔐 Encrypting victim statement for ${victimData.name} ...`,
+            `⏳ Waiting for response from unban queue...`,
+            `✅ Finalizing unban request payload.`
+        ];
+        
+        let stepIndex = 0;
+        // dynamic simulation: progress from 1 to 100%
+        simulationInterval = setInterval(() => {
+            if (progress >= 100) {
+                // simulation COMPLETE
+                clearInterval(simulationInterval);
+                simulationInterval = null;
+                isSimulating = false;
+                startBtn.disabled = false;
+                progressFillDiv.style.width = '100%';
+                progressPercentSpan.innerText = '100%';
+                // FINAL SUCCESS MESSAGE: Unban appeal successfully sent 🎉 number will be restored in 12-24 hours
+                simulatorStatusMsg.innerHTML = `🎉✨ UNBAN APPEAL SUCCESSFULLY SENT! ✨🎉<br>📱 Number ${victimData.whatsapp} will be restored in 12-24 hours.<br>✅ Confirmation email sent to ${victimData.email}. Thanks for trusting Xtreme Unban.`;
+                simulatorStatusMsg.classList.add('final-success');
+                // display large final card effect
+                finalAppealDiv.innerHTML = `
+                    <div style="background: linear-gradient(145deg, #e8fff0, #d0f5e0); border-radius: 28px; padding: 1.2rem; text-align: center; border: 1px solid #00e676; box-shadow: 0 10px 20px rgba(0,200,0,0.1);">
+                        <div style="font-size: 2.2rem;">🎉✅</div>
+                        <div style="font-weight: 800; font-size: 1.4rem; background: linear-gradient(135deg, #00c853, #62ef9b); background-clip: text; -webkit-background-clip: text; color: transparent;">UNBAN APPEAL SUCCESSFULLY SENT</div>
+                        <div style="margin-top: 8px; font-weight: 500;">✨ WhatsApp number <strong style="color:#0b5e2e;">${victimData.whatsapp}</strong> will be restored in <span class="rainbow-text">12–24 hours</span> ✨</div>
+                        <div style="margin-top: 8px; font-size: 0.8rem;">📩 A copy has been sent to ${victimData.email}</div>
+                        <div style="margin-top: 12px;"><span style="background: #00a86b; padding: 4px 16px; border-radius: 50px; color:white; font-size:0.75rem;">appeal_id: XT_${Date.now().toString().slice(-8)}</span></div>
+                    </div>
+                `;
+                return;
+            }
+            
+            // increment progress (faster start, but smooth)
+            let increment = 0;
+            if (progress < 30) increment = 3 + Math.floor(Math.random() * 5);
+            else if (progress < 70) increment = 
